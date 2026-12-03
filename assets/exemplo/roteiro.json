@@ -1,0 +1,28 @@
+{
+  "titulo": "Difusão de calor numa placa",
+  "autores": ["Ana Souza", "Bruno Lima"],
+  "apresentacao": "Exemplo da skill slides-html. Qualquer integrante pode apresentar qualquer parte.",
+  "tempo_pedido": "4 a 6 min",
+  "ritmo": 130,
+  "cor": "#c2410c",
+  "resumo": "Comparamos como o calor se espalha em alumínio, aço e vidro. A equação do calor mostra que quem manda é a difusividade térmica. Uma simulação por diferenças finitas mostra o mecanismo, e curvas ilustrativas mostram o alumínio chegando perto do equilíbrio enquanto o vidro mal começa.",
+  "cortes": "Se o tempo apertar, pule o slide do código.",
+  "numeros": [["Difusividade do alumínio", "9,7×10⁻⁵ m²/s"], ["Difusividade do vidro", "3,4×10⁻⁷ m²/s"], ["Limite de estabilidade", "α·Δt/Δx² ≤ 1/4"]],
+  "slides": [
+    {"id": "capa", "ideia": "A pergunta: por que o alumínio esquenta antes?", "falas": [[0, "Boa tarde. Somos Ana e Bruno, e vamos responder uma pergunta de cozinha com física: por que uma panela de alumínio esquenta antes de uma de vidro?"]]},
+    {"id": "pergunta", "ideia": "O que muda entre os materiais é a difusividade.", "falas": [[0, "A mesma chama aquece materiais em ritmos diferentes. No alumínio, até o cabo esquenta rápido; no vidro, só o fundo. A animação mostra o calor saindo de uma fonte e se espalhando pela placa."], [1, "Nossa pergunta é: quanto mais rápido o calor se espalha em cada material?"]], "mostrar": "A mancha clara crescendo a partir do centro."},
+    {"id": "equacao", "ideia": "Um ponto mais frio que os vizinhos esquenta, no ritmo de α.", "falas": [[0, "Essa é a equação do calor. À esquerda, quanto a temperatura muda com o tempo."], [1, "À direita, a curvatura: se um ponto está mais frio que os vizinhos, ele esquenta."], [2, "E alfa, a difusividade, é a condutividade dividida pela capacidade de guardar calor. Quanto maior, mais rápido tudo acontece."]], "decorar": "α = k / (ρ·cp)"},
+    {"id": "simulacao", "ideia": "O calor alisa as diferenças.", "falas": [[0, "Aqui a equação está rodando. Uma fonte no centro: o calor se espalha em círculos, cada vez mais devagar."], [1, "Com duas fontes, as frentes se encontram e a região do meio aquece mais."], [2, "Se as bordas perdem calor, o campo para de crescer e fica estável."]], "mostrar": "Cor escura é frio, clara é quente."},
+    {"id": "codigo", "ideia": "Comparar cada ponto com os vizinhos e dar um passo no tempo.", "falas": [[0, "O código é curto. Percorremos cada ponto interno da placa."], [1, "Comparamos o ponto com os quatro vizinhos: essa conta é a versão discreta da curvatura."], [2, "E damos um passo no tempo. Um detalhe importante: se alfa passar de 0,25, a simulação explode."]]},
+    {"id": "curvas", "ideia": "Alumínio rápido, vidro lento.", "falas": [[0, "Estas curvas são ilustrativas, feitas para o exemplo. O alumínio chega a 79 graus em dois minutos."], [1, "O aço fica em 62."], [2, "E o vidro mal passou de 38."]], "mostrar": "Cada curva aparece com um clique."},
+    {"id": "tabela", "ideia": "Difusividade maior, aquecimento mais rápido.", "falas": [[1, "O alumínio tem a maior difusividade."], [2, "O aço fica no meio."], [3, "O vidro tem a menor."], [4, "São duas ordens de grandeza entre alumínio e vidro: por isso as curvas ficaram tão separadas."]]},
+    {"id": "conclusao", "ideia": "Escolher o material é escolher o tempo de aquecimento.", "falas": [[0, "Concluindo: a difusividade manda, porque junta condução e capacidade térmica num número só."], [1, "A simulação explica o formato das curvas."], [2, "O próximo passo é medir de verdade, com um termopar, e comparar."]]},
+    {"id": "fim", "ideia": "Encerramento.", "falas": [[0, "Obrigado. Estamos à disposição para perguntas."]]}
+  ],
+  "perguntas": [
+    {"grupo": "Física", "itens": [["O que é difusividade térmica?", "É a condutividade dividida pela densidade vezes o calor específico: mede quão rápido a temperatura se espalha, não quanto calor passa."], ["Por que o vidro é lento se conduz calor?", "Ele conduz pouco e guarda bastante calor por volume: α fica cerca de 300 vezes menor que a do alumínio."]]},
+    {"grupo": "Simulação", "itens": [["As curvas são medidas?", "Não. São ilustrativas, feitas para o exemplo; a próxima etapa seria medir com termopar."], ["Por que o limite de 0,25?", "É a condição de estabilidade do método explícito em 2D: acima dela os erros crescem a cada passo."]]}
+  ],
+  "cuidados": [["Curvas", "Não diga que foram medidas: são ilustrativas."]],
+  "glossario": [["Difusividade (α)", "rapidez com que a temperatura se espalha num material"], ["Diferenças finitas", "trocar derivadas por diferenças entre pontos vizinhos de uma grade"]]
+}

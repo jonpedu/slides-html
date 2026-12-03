@@ -1,0 +1,9 @@
+/* Estilo "chapa térmica": fundo claro para sala iluminada, mapa de cor magma (do frio ao quente)
+   como fio condutor, títulos condensados como em desenho técnico. */
+:root{
+  --fundo:#ffffff; --tinta:#1d1a24; --suave:#5d5866; --linha:#dcd8e0; --lavado:#f5f2f0;
+  --destaque:#c2410c; --destaque2:#fb8b3c; --escuro:#1b1020; --verde:#0f766e;
+  --fonte-titulo:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif;
+  --fonte-texto:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --fonte-mono:Consolas,"Cascadia Mono",Menlo,monospace;
+}

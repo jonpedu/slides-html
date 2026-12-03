@@ -1,0 +1,54 @@
+<section class="s capa" data-id="capa"><canvas data-v="capa"></canvas>
+<div class="tx"><h1>Por que o alumínio esquenta antes?</h1><p>Difusão de calor numa placa, da equação à simulação</p></div>
+<div class="aut"><b>Ana Souza</b> · <b>Bruno Lima</b><br><span>Fenômenos de Transporte · Exemplo da skill slides-html</span></div><p class="rot">animação didática</p></section>
+
+<section class="s" data-sec="Bloco 1 · O fenômeno" data-id="pergunta"><h2>A mesma chama aquece materiais em ritmos muito diferentes</h2>
+<div class="corpo c2"><div class="col meio"><ul class="gr"><li>Panela de alumínio: o cabo esquenta em minutos.</li><li>Panela de vidro: o fundo fica quente, as bordas não.</li><li>O que muda é a <b>difusividade térmica</b> do material.</li></ul>
+<p class="dest" data-s="1">Pergunta do trabalho: quanto mais rápido o calor se espalha em cada material?</p></div>
+<div class="col"><div class="fig"><canvas data-v="calor" data-modos="centro"></canvas></div></div></div>
+<p class="fonte">Animação didática: placa genérica, sem material específico</p></section>
+
+<section class="s" data-sec="Bloco 1 · O fenômeno" data-id="equacao"><h2>Uma equação descreve o espalhamento</h2>
+<div class="corpo" style="align-content:center;gap:30px">
+<div class="eq" style="font-size:48px"><math><mfrac><mrow><mo>∂</mo><mi>T</mi></mrow><mrow><mo>∂</mo><mi>t</mi></mrow></mfrac><mo>=</mo><mi>α</mi><mspace width=".2em"/><msup><mo>∇</mo><mn>2</mn></msup><mi>T</mi><mspace width="1.5em"/><mi>α</mi><mo>=</mo><mfrac><mi>k</mi><mrow><mi>ρ</mi><msub><mi>c</mi><mi>p</mi></msub></mrow></mfrac></math></div>
+<div class="pilha"><p class="dest" data-s="0" data-e="1"><b>À esquerda</b>, quanto a temperatura muda com o tempo em cada ponto.</p>
+<p class="dest" data-s="1" data-e="2"><b>À direita</b>, a curvatura da temperatura: um ponto mais frio que os vizinhos esquenta.</p>
+<p class="dest" data-s="2"><b>α</b> é a difusividade: condutividade dividida pela capacidade de guardar calor. Quanto maior, mais rápido o calor se espalha.</p></div></div>
+<p class="fonte">Equação do calor em meio homogêneo, sem fontes internas</p></section>
+
+<section class="s" data-sec="Bloco 2 · Simulação" data-id="simulacao"><h2>Na simulação, o calor sai da fonte e alisa as diferenças</h2>
+<div class="corpo c32"><div class="col"><div class="fig"><canvas data-v="calor" data-modos="centro,duas,borda"></canvas></div></div>
+<div class="col meio pilha"><div data-s="0" data-e="1"><h3>Uma fonte no centro</h3><p>O calor se espalha em círculos, cada vez mais devagar.</p></div>
+<div data-s="1" data-e="2"><h3>Duas fontes</h3><p>As frentes se encontram e a região entre elas aquece mais.</p></div>
+<div data-s="2"><h3>Bordas resfriadas</h3><p>Com perda pelas bordas, o campo para de crescer e fica estável.</p></div></div></div>
+<p class="fonte">Animação didática: diferenças finitas explícitas numa grade de 72×44</p></section>
+
+<section class="s" data-sec="Bloco 2 · Simulação" data-id="codigo"><h2>Seis linhas de código fazem a simulação andar</h2>
+<div class="corpo" style="grid-template-columns:1.3fr 1fr;align-items:center">
+<pre class="cod"><span class="ln" data-hl="0">for j in range(1, ny - 1):</span><span class="ln" data-hl="0">    for i in range(1, nx - 1):</span><span class="ln" data-hl="1">        lap = (T[j][i-1] + T[j][i+1] + T[j-1][i]</span><span class="ln" data-hl="1">               + T[j+1][i] - 4 * T[j][i])</span><span class="ln" data-hl="2">        N[j][i] = T[j][i] + <u>alfa</u> * lap   <em># alfa &lt; 0,25</em></span><span class="ln" data-hl="2">T, N = N, T</span></pre>
+<div class="pilha"><p class="dest" data-s="0" data-e="1">Percorre cada ponto interno da placa.</p><p class="dest" data-s="1" data-e="2">Compara o ponto com os quatro vizinhos: é o <b>∇²T</b> discreto.</p><p class="dest" data-s="2">Avança um passo no tempo. Acima de 0,25 o método explode.</p></div></div>
+<p class="fonte">Trecho resumido de visuais.js (versão em Python para leitura)</p></section>
+
+<section class="s" data-sec="Bloco 3 · Resultados" data-id="curvas"><h2>O alumínio chega perto do equilíbrio; o vidro mal começou</h2>
+<div class="corpo c32"><div class="col"><div class="fig"><svg data-g="curva" viewBox="0 0 900 560"></svg></div></div>
+<div class="col meio"><ul class="gr"><li data-s="0">Alumínio: 79 °C em 2 min</li><li data-s="1">Aço: 62 °C</li><li data-s="2">Vidro: 38 °C</li></ul></div></div>
+<p class="fonte">Simulação ilustrativa: curvas feitas para o exemplo, não são medições</p></section>
+
+<section class="s" data-sec="Bloco 3 · Resultados" data-id="tabela"><h2>A difusividade explica a ordem das curvas</h2>
+<div class="corpo" style="align-content:center;gap:30px"><table><tr><th>Material</th><th class="n">Difusividade α (m²/s)</th><th class="n">Temperatura em 2 min (°C)</th></tr>
+<tr data-foco="1"><td><span class="dot" style="--k:#c2410c"></span>Alumínio</td><td class="n best">9,7×10⁻⁵</td><td class="n best">79</td></tr>
+<tr data-foco="2"><td><span class="dot" style="--k:#6d28d9"></span>Aço</td><td class="n">1,2×10⁻⁵</td><td class="n">62</td></tr>
+<tr data-foco="3"><td><span class="dot" style="--k:#0f766e"></span>Vidro</td><td class="n">3,4×10⁻⁷</td><td class="n">38</td></tr></table>
+<p class="dest" data-s="4">Duas ordens de grandeza separam alumínio e vidro.</p></div>
+<p class="fonte">Difusividades: valores típicos de tabelas de engenharia. Temperaturas: simulação ilustrativa</p></section>
+
+<section class="s" data-sec="Conclusão" data-id="conclusao"><h2>Quem escolhe o material escolhe o tempo de aquecimento</h2>
+<div class="corpo" style="align-content:center;gap:22px"><div class="caixa"><h3>1. A difusividade manda</h3><p>Ela junta condução e capacidade térmica num número só.</p></div>
+<div class="caixa" data-s="1"><h3>2. A simulação explica a curva</h3><p>Diferenças finitas mostram o calor alisando as diferenças.</p></div>
+<div class="caixa" data-s="2"><h3>3. Próximo passo</h3><p>Medir de verdade, com termopar, e comparar com a simulação.</p></div></div></section>
+
+<section class="s capa" data-id="fim"><canvas data-v="capa"></canvas><div class="tx"><h1>Obrigado.<br>Perguntas?</h1></div><div class="aut"><b>Ana Souza</b> · <b>Bruno Lima</b></div></section>
+
+<section class="s" data-sec="Apoio" data-id="A1"><h2>Apoio: por que o passo precisa ser pequeno</h2>
+<div class="corpo c2" style="align-items:center"><div class="eq" style="font-size:34px"><math><mi>α</mi><mfrac><mrow><mi>Δ</mi><mi>t</mi></mrow><mrow><mi>Δ</mi><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac><mo>≤</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></math></div>
+<p>Em 2D, o método explícito só é estável se esse número não passar de 1/4. Por isso, refinar a malha pela metade obriga a dividir o passo de tempo por quatro.</p></div></section>
